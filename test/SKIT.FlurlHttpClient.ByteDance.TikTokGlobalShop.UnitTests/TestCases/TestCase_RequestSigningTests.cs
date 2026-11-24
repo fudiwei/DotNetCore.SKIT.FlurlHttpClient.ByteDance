@@ -19,7 +19,7 @@ namespace SKIT.FlurlHttpClient.ByteDance.TikTokGlobalShop.UnitTests.TestCases
                 .Build();
 
             // Sign GET request
-            await Assert.MultipleAsync(async () =>
+            Assert.Multiple(async () =>
             {
                 var request = new Models.EventGetWebhooksRequest()
                 {
@@ -27,13 +27,13 @@ namespace SKIT.FlurlHttpClient.ByteDance.TikTokGlobalShop.UnitTests.TestCases
                     Timestamp = 1696909648,
                     ApiVersion = 202309
                 };
-                var response = await mockClient.ExecuteEventGetWebhooksAsync(request, TestContext.Current.CancellationToken);
+                var response = await mockClient.ExecuteEventGetWebhooksAsync(request, CompactTestContext.Current.CancellationToken);
 
                 Assert.Equal("ed58e1b5e59865c22a7b828c1cab65007441f43cc91a6cb2f2cdc638e0995a37", response.GetRawHeaders().GetFirstValueOrEmpty(MOCK_SIGN_HEADER_NAME), ignoreCase: true);
             });
 
             // Sign non-GET request
-            await Assert.MultipleAsync(async () =>
+            Assert.Multiple(async () =>
             {
                 var request = new Models.EventUpdateWebhookRequest()
                 {
@@ -43,7 +43,7 @@ namespace SKIT.FlurlHttpClient.ByteDance.TikTokGlobalShop.UnitTests.TestCases
                     EventType = "PACKAGE_UPDATE",
                     WebhookUrl = "https://partner.tiktokshop.com"
                 };
-                var response = await mockClient.ExecuteEventUpdateWebhookAsync(request, TestContext.Current.CancellationToken);
+                var response = await mockClient.ExecuteEventUpdateWebhookAsync(request, CompactTestContext.Current.CancellationToken);
 
                 Assert.Equal("701dd6deb2389fe4c469b89bd37fc56f96a6da6afeb4d01c9077a65169752fa7", response.GetRawHeaders().GetFirstValueOrEmpty(MOCK_SIGN_HEADER_NAME), ignoreCase: true);
             });

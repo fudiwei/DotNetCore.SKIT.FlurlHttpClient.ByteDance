@@ -30,7 +30,7 @@ namespace SKIT.FlurlHttpClient.ByteDance.MicroApp.UnitTests.TestCases
                 IsMessageDisabled = false,
                 MessagePagePath = "pages/user/orderDetail/orderDetail?id=997979879879879879"
             };
-            _ = await mockClient.ExecuteAppsECPayCreateOrderV1Async(request, TestContext.Current.CancellationToken);
+            _ = await mockClient.ExecuteAppsECPayCreateOrderV1Async(request, CompactTestContext.Current.CancellationToken);
 
             Assert.Equal("54f102e7115f8a6a3e6af4633dc33959", request.Signature, ignoreCase: true);
         }

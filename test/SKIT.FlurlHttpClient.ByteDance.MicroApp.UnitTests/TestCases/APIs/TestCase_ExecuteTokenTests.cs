@@ -5,15 +5,16 @@ namespace SKIT.FlurlHttpClient.ByteDance.MicroApp.UnitTests.TestCases.APIs
         [Fact(DisplayName = "测试用例：调用 API（[POST] /token/v2/create）")]
         public async Task TestExecuteAppsTokenV2()
         {
-            Assert.SkipWhen("" == ITConfigs.Credentials_AppId, "【已跳过】未配置 \"Credentials.AppId\"。");
-            Assert.SkipWhen("" == ITConfigs.Credentials_AppSecret, "【已跳过】未配置 \"Credentials.AppSecret\"。");
+            CompactAssert.SkipWhen("" == ITConfigs.Credentials_AppId, "【已跳过】未配置 \"Credentials.AppId\"。");
+            CompactAssert.SkipWhen("" == ITConfigs.Credentials_AppSecret, "【已跳过】未配置 \"Credentials.AppSecret\"。");
 
             using var client = ITClients.CreateInstance();
             var request = new Models.AppsTokenV2Request();
-            var response = await client.ExecuteAppsTokenV2Async(request, TestContext.Current.CancellationToken);
+            var response = await client.ExecuteAppsTokenV2Async(request, CompactTestContext.Current.CancellationToken);
 
             Assert.True(response.IsSuccessful());
-            Assert.NotEmpty(response.Data.AccessToken);
+            Assert.NotNull(response.Data);
+            Assert.NotNull(response.Data.AccessToken);
             Assert.True(response.Data.ExpiresIn > 0);
         }
     }

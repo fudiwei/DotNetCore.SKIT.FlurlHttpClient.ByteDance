@@ -158,7 +158,7 @@ namespace SKIT.FlurlHttpClient.ByteDance.OceanEngine
 
             using var fileContent = new ByteArrayContent(request.VideoFileBytes ?? Array.Empty<byte>());
             fileContent.Headers.ContentType = MediaTypeHeaderValue.Parse(request.VideoContentType!);
-            
+
             using var httpContent = new MultipartFormDataContent();
             httpContent.Add(fileContent, "video_file", request.VideoFileName!);
             httpContent.Add(new StringContent(request.AdvertiserId.ToString()), "advertiser_id");

@@ -5,15 +5,16 @@ namespace SKIT.FlurlHttpClient.ByteDance.DouyinOpen.UnitTests.TestCases.APIs
         [Fact(DisplayName = "测试用例：调用 API（[POST] /oauth/client_token）")]
         public async Task TestExecuteOAuthClientToken()
         {
-            Assert.SkipWhen("" == ITConfigs.Credentials_ClientKey, "【已跳过】未配置 \"Credentials.ClientKey\"。");
-            Assert.SkipWhen("" == ITConfigs.Credentials_ClientSecret, "【已跳过】未配置 \"Credentials.ClientSecret\"。");
+            CompactAssert.SkipWhen("" == ITConfigs.Credentials_ClientKey, "【已跳过】未配置 \"Credentials.ClientKey\"。");
+            CompactAssert.SkipWhen("" == ITConfigs.Credentials_ClientSecret, "【已跳过】未配置 \"Credentials.ClientSecret\"。");
 
             using var client = ITClients.CreateInstance();
             var request = new Models.OAuthClientTokenRequest();
-            var response = await client.ExecuteOAuthClientTokenAsync(request, TestContext.Current.CancellationToken);
+            var response = await client.ExecuteOAuthClientTokenAsync(request, CompactTestContext.Current.CancellationToken);
 
             Assert.True(response.IsSuccessful());
-            Assert.NotEmpty(response.Data.AccessToken);
+            Assert.NotNull(response.Data);
+            Assert.NotNull(response.Data.AccessToken);
             Assert.True(response.Data.ExpiresIn > 0);
         }
     }

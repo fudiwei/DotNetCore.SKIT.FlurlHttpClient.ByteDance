@@ -28,7 +28,7 @@ namespace SKIT.FlurlHttpClient.ByteDance.TikTokGlobal.Models
         [Newtonsoft.Json.JsonProperty("page_start")]
         [System.Text.Json.Serialization.JsonPropertyName("page_start")]
         public int Page { get; set; } = 1;
-        
+
         /// <summary>
         /// 获取或设置分页每页数量。
         /// <para>默认值：10</para>
